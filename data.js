@@ -47,35 +47,14 @@ const DIFFICULTIES = [
 
 const LEVELS = [
   {
-    name: "Example Level One",
-    creator: "SomeCreator",
-    difficulty: "Extreme Demon",
-    levelId: 123456,                 // in-game ID, optional (use "" if none)
-    verifier: "Alex",
-    verificationVideo: "dQw4w9WgXcQ", // REPLACE with a real video
+    name: "Nine Circles",
+    creator: "Zobros",
+    difficulty: "Hard Demon",
+    levelId: 4284013,                 // in-game ID, optional (use "" if none)
+    verifier: "Creeperawman193",
+    verificationVideo: "H_j17nxkO0s", // REPLACE with a real video
     records: [
-      { player: "Sam", video: "dQw4w9WgXcQ", date: "2026-11-02" },
-      { player: "Jo",  video: "dQw4w9WgXcQ", date: "2026-12-01" }
+      { player: "Creeperawman193", video: "H_j17nxkO0s", date: "2026-10-18" }
     ]
-  },
-  {
-    name: "Example Level Two",
-    creator: "AnotherCreator",
-    difficulty: "Medium Demon",
-    levelId: 654321,
-    verifier: "Sam",
-    verificationVideo: "dQw4w9WgXcQ",
-    records: [
-      { player: "Alex", video: "dQw4w9WgXcQ", date: "2026-10-15" }
-    ]
-  },
-  {
-    name: "Example Level Three",
-    creator: "ThirdCreator",
-    difficulty: "Easy (2★)",
-    levelId: "",
-    verifier: "Jo",
-    verificationVideo: "dQw4w9WgXcQ",
-    records: []
   }
 ];
