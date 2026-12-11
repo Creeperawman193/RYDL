@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RYDL - Railyard Demonlist</title>
+  <!-- Roboto from Google Fonts (falls back to system font if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- NAV BAR: links use "#/..." (hash routing). Don't change the href values or the router in app.js won't find the pages. -->
+  <header>
+    <div class="brand">
+      <!-- app.js fills the text of #site-title from SITE.title in data.js -->
+      <h1 id="site-title">RYDL</h1>
+      <span class="tagline">Railyard Demonlist</span>
+    </div>
+    <nav>
+      <a href="#/">List</a>
+      <a href="#/leaderboard">Leaderboard</a>
+      <a href="#/submit">Submit</a>
+    </nav>
+  </header>
+
+  <!-- DON'T RENAME THIS ID: app.js draws every page inside <main id="app"> -->
+  <main id="app"></main>
+
+  <footer>RYDL - Railyard Demonlist</footer>
+
+  <!-- ORDER MATTERS: data.js must load before app.js -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

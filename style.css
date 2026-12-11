@@ -1,0 +1,155 @@
+/* ============================================================
+   RYDL (Railyard Demonlist) - dark theme
+   Brand colors (#FDB847 orange, #90272B red) are used ONLY for the title bar,
+   active nav, points and small accents. Everything else is dark grey / dark red.
+
+   KEEP these class/id names (app.js generates them):
+   .row .rank .thumb .info .meta .pts .badge .filter .video .records .board
+   .back .page .top1 .top2 .top3 .submit .warn .active  #sub-out #sub-copy
+   and the [hidden] rule near the bottom.
+   ============================================================ */
+
+:root {
+  --orange: #FDB847;
+  --red: #90272B;
+  --amber-dim: #d79a38;       /* muted orange for links/accents on dark */
+  --bg: #141112;              /* page */
+  --panel: #1e1a1b;           /* cards */
+  --panel-2: #262021;         /* hover / inputs */
+  --line: #362d2e;            /* borders */
+  --dark-red: #4a171a;        /* table headers, hovers */
+  --text: #ebe5e5;
+  --muted: #a39697;
+  --radius: 3px;              /* barely rounded */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Roboto, system-ui, "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  background-image: radial-gradient(1000px 500px at 50% -150px, #2a1416 0%, transparent 70%);
+  background-repeat: no-repeat;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+a { color: var(--amber-dim); text-decoration: none; transition: color .15s; }
+a:hover { color: var(--orange); }
+
+/* ---------- title bar (the bright part) ---------- */
+header {
+  display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center;
+  padding: 14px 28px;
+  background: linear-gradient(100deg, #FDB847 0%, #f2a63a 100%);
+  border-bottom: 5px solid var(--red);
+  margin-bottom: 28px;
+}
+.brand { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+header h1 { margin: 0; font-size: 38px; font-weight: 900; letter-spacing: 4px; color: var(--red); line-height: 1; }
+.tagline { color: #4a171a; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; }
+
+nav { display: flex; gap: 4px; margin-left: auto; }
+nav a {
+  color: #4a171a; font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  padding: 8px 14px; border-radius: var(--radius);
+  transition: background .2s, color .2s;
+}
+nav a:hover { background: rgba(74, 23, 26, .15); color: #4a171a; }
+nav a.active { background: var(--red); color: var(--orange); }
+
+main { max-width: 920px; margin: 0 auto; padding: 0 20px 20px; }
+footer { text-align: center; color: #5d5152; padding: 40px; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; }
+
+/* page fade-in (app.js re-adds .page on every navigation) */
+.page { animation: fadeUp .35s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+h2 { font-size: 26px; font-weight: 700; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+h3 { font-weight: 500; }
+
+/* ---------- difficulty pill ---------- */
+.badge {
+  display: inline-block; vertical-align: middle; white-space: nowrap;
+  font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+  padding: 2px 8px; border-radius: var(--radius);
+  color: var(--c); border: 1px solid var(--c);
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+h2 .badge { font-size: 12px; }
+
+.filter { margin-bottom: 14px; }
+.filter label { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ---------- list rows ---------- */
+.row {
+  display: flex; gap: 16px; align-items: center;
+  background: linear-gradient(90deg, var(--panel), #1a1617);
+  border: 1px solid var(--line); border-left: 3px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 8px; padding: 8px 14px 8px 8px; color: var(--text);
+  transition: border-color .2s, background .2s, transform .2s;
+  animation: fadeUp .4s ease both;
+  animation-delay: calc(var(--i, 0) * 40ms);     /* staggered entrance */
+}
+.row:hover { background: linear-gradient(90deg, #2c1b1d, var(--panel-2)); border-left-color: var(--orange); transform: translateX(3px); color: var(--text); }
+.rank { font-size: 24px; font-weight: 900; width: 62px; text-align: center; color: var(--muted); transition: color .2s; }
+.row:hover .rank { color: var(--orange); }
+.thumb { width: 160px; height: 90px; object-fit: cover; border-radius: var(--radius); background: #000; display: block; }
+.info { flex: 1; min-width: 0; }
+.info h3 { margin: 0 0 4px; font-size: 18px; font-weight: 500; }
+.info h3 .badge { margin-left: 8px; }
+.meta { color: var(--muted); font-size: 14px; }
+.pts { color: var(--amber-dim); font-size: 13px; font-weight: 500; margin-top: 3px; }
+
+/* ---------- level page ---------- */
+.video { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 18px 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #000; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.back { display: inline-block; margin-bottom: 14px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ---------- tables ---------- */
+.records, .board { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); }
+.records th, .records td, .board th, .board td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); }
+.records th, .board th { background: linear-gradient(180deg, #55191d, var(--dark-red)); color: #f0d9b0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+.records tr:hover td, .board tr:hover td { background: var(--panel-2); }
+.board td { transition: background .15s; }
+/* top 3 of the leaderboard */
+.top1 td:first-child { box-shadow: inset 3px 0 #FDB847; font-weight: 700; color: #FDB847; }
+.top2 td:first-child { box-shadow: inset 3px 0 #b9bcc2; font-weight: 700; }
+.top3 td:first-child { box-shadow: inset 3px 0 #b87a4b; font-weight: 700; }
+
+/* ---------- submit page ---------- */
+.submit { display: grid; gap: 14px; max-width: 520px; }
+.submit label { display: grid; gap: 5px; color: var(--muted); font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+input, select, textarea, button { font: inherit; border-radius: var(--radius); }
+input, select, textarea {
+  padding: 10px; color: var(--text); background: var(--panel-2); border: 1px solid var(--line);
+  transition: border-color .2s, box-shadow .2s;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--amber-dim); box-shadow: 0 0 0 3px rgba(253, 184, 71, .15); }
+textarea { width: 100%; font-family: Consolas, "Roboto Mono", monospace; font-size: 13px; }
+button {
+  cursor: pointer; margin-top: 8px; padding: 10px 26px; border: 0;
+  font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; font-size: 13px;
+  color: #fff; background: linear-gradient(180deg, #a52d32, var(--red));
+  transition: transform .15s, filter .15s;
+}
+button:hover { filter: brightness(1.15); transform: translateY(-1px); }
+button:active { transform: none; }
+.warn { color: #ff8a8f; min-height: 1em; font-size: 14px; }
+
+/* the "hidden" attribute must win over display:grid (used to swap submit-form groups) */
+.submit[hidden] { display: none; }
+
+/* skip motion for people who turn it off in their OS */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 600px) {
+  header h1 { font-size: 30px; }
+  nav { margin-left: 0; }
+  .thumb { width: 100px; height: 56px; }
+  .rank { width: 40px; font-size: 20px; }
+}
