@@ -16,12 +16,12 @@
    below EXACTLY (copy/paste it). Leave it out and the level just shows no badge.
 
    RULES SO IT DOESN'T BREAK:
-   - Keep the commas between items and between fields.
-   - Keep the quotes around text.
-   - Spell player names EXACTLY the same everywhere (case matters),
+- Keep the commas between items and between fields.
+- Keep the quotes around text.
+- Spell player names EXACTLY the same everywhere (case matters),
      otherwise the leaderboard counts them as two different people.
-   - "video" can be a full YouTube link OR just the 11-character ID.
-   - Don't delete the [ ] or the final ];
+- "video" can be a full YouTube link OR just the 11-character ID.
+- Don't delete the [ ] or the final ];
 */
 
 const SITE = {
@@ -47,14 +47,68 @@ const DIFFICULTIES = [
 
 const LEVELS = [
   {
+    name: "ACU",
+    creator: "Negiefu",
+    difficulty: "Extreme Demon",
+    levelId: 61079355,                 // in-game ID, optional (use "" if none)
+    verifier: "Camtrack626",
+    verificationVideo: "qTE6hE1a_vU", // REPLACE with a real video
+    records: [
+    ]
+  },
+  {
     name: "Nine Circles",
     creator: "Zobros",
     difficulty: "Hard Demon",
     levelId: 4284013,                 // in-game ID, optional (use "" if none)
-    verifier: "Creeperawman193",
+    verifier: "Camtrack626",
     verificationVideo: "H_j17nxkO0s", // REPLACE with a real video
     records: [
       { player: "Creeperawman193", video: "H_j17nxkO0s", date: "2026-10-18" }
     ]
-  }
+  },
+  {
+    name: "Jawbreaker",
+    creator: "Zenthic Alpha",
+    difficulty: "Hard Demon",
+    levelId: 6939821,                 // in-game ID, optional (use "" if none)
+    verifier: "Creeperawman193",
+    verificationVideo: "MfsWjZyPSx0", // REPLACE with a real video
+    records: [
+      { player: "Camtrack626", video: "MfsWjZyPSx0", date: "2023-10-30" }
+    ]
+  },
+  {
+    name: "Ultra Violence",
+    creator: "Xendergame",
+    difficulty: "Medium Demon",
+    levelId: 60887211,                 // in-game ID, optional (use "" if none)
+    verifier: "Camtrack626",
+    verificationVideo: "_AU6L2G5Syo", // REPLACE with a real video
+    records: [
+    ]
+  },
+  {
+    name: "Death Moon",
+    creator: "Caustic (Funnygame)",
+    difficulty: "Easy Demon",
+    levelId: 8660411,                 // in-game ID, optional (use "" if none)
+    verifier: "Creeperawman193",
+    verificationVideo: "QuekWPrX8PI", // REPLACE with a real video
+    records: [
+    ]
+  },
+  {
+    name: "Problematic",
+    creator: "Dhafin",
+    difficulty: "Easy Demon",
+    levelId: 7116121,                 // in-game ID, optional (use "" if none)
+    verifier: "Camtrack626",
+    verificationVideo: "Mud4YyMEyb4", // REPLACE with a real video
+    records: [
+      { player: "Creeperawman193", video: "Mud4YyMEyb4", date: "2026-4-16" }
+    ]
+  },
+
+
 ];
